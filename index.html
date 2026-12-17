@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17251e">
+<title>Myke · Cuidados</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:dark;--bg:#101713;--panel:#19231d;--muted:#9eada3;--line:#2b3a30;--green:#2d7652;--amber:#9a672b;--red:#a94444;--blue:#3a6d8c;--violet:#6b5b95}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f3f6f3;font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:640px;margin:auto;padding:18px 16px 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 12px}
+h1{font-size:24px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:3px}
+.pill{border:1px solid var(--line);border-radius:99px;padding:6px 10px;color:var(--muted);font-size:12px;white-space:nowrap}
+h2{font-size:16px;margin:22px 0 10px}
+.tabbar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;position:sticky;top:0;z-index:6;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.tab{position:relative;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:14px;padding:8px 3px;font:inherit;font-size:11.5px;cursor:pointer;line-height:1.2}
+.tab .ic{display:block;font-size:19px;margin-bottom:3px}
+.tab.on{background:#26342b;color:#f3f6f3;border-color:#40564a}
+.tdot{position:absolute;top:5px;right:7px;width:8px;height:8px;border-radius:50%;background:#e0a33c;display:none;box-shadow:0 0 6px #e0a33c88}
+.tdot.on{display:block}
+.tabpage{padding-top:6px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.action{border:0;border-radius:18px;padding:18px 14px;text-align:left;color:#fff;min-height:130px;cursor:pointer;box-shadow:0 6px 18px #0003;font:inherit}
+.action:active{transform:scale(.985)}
+.action .emoji{font-size:26px;display:block;margin-bottom:12px}
+.action strong{font-size:16.5px;display:block}
+.action small{display:block;color:#ffffffc9;margin-top:6px;line-height:1.35;font-size:12.5px}
+.action:disabled{opacity:.5;cursor:not-allowed}
+.grid-care{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:520px){.grid-care{grid-template-columns:repeat(3,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin-top:14px}
+.row{display:flex;align-items:center;gap:10px}.grow{flex:1}.muted{color:var(--muted)}
+input,select,textarea{background:#101713;color:#f3f6f3;border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;width:100%}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 5px}
+.entry{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}
+.entry:last-child{border:0}
+.dot{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#26362c;font-size:17px;flex-shrink:0;border:1px solid #ffffff14}
+.entry strong{display:block;font-size:14.5px}
+.entry .meta{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;line-height:1.4}
+button.secondary{background:#26342b;color:#e8eee9;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font:inherit;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#121b16;border-radius:12px;padding:13px}
+.stat b{font-size:22px;display:block}
+.stat .ttl{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px}
+.stat span{font-size:12px;color:var(--muted)}
+.stat.pend{border:1px solid #7a5a25;background:#241d10}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:99px;padding:7px 13px;font-size:13px;cursor:pointer;font:inherit}
+.chip.on{background:#2f4a3b;color:#e8f4eb;border-color:#3f6b53}
+.hidden{display:none!important}
+.foot{font-size:12px;color:var(--muted);text-align:center;margin-top:24px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e8f4eb;color:#17251e;padding:12px 16px;border-radius:12px;box-shadow:0 8px 30px #0008;display:none;max-width:92%;z-index:30;font-size:14px;text-align:center}
+.sheet{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-end;justify-content:center;z-index:15}
+@media(min-width:560px){.sheet{align-items:center}}
+.sheet .card{background:var(--panel);border:1px solid var(--line);border-radius:18px 18px 0 0;width:100%;max-width:560px;max-height:88vh;overflow:auto;padding:18px 16px 26px}
+@media(min-width:560px){.sheet .card{border-radius:18px}}
+.rem{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.rem .name{flex:1;font-size:14px}
+.rem .st{display:block;font-size:11.5px;margin-top:2px}
+.st.pending{color:#e0a33c}.st.ok{color:#67b98a}.st.off{color:var(--muted)}
+.rem input[type=number]{width:64px;padding:8px;text-align:center}
+.rem input[type=checkbox]{width:22px;height:22px;accent-color:#2d7652;flex-shrink:0}
+.badge{display:inline-block;background:#a94444;color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;margin-left:5px}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.filters{display:flex;flex-direction:column;gap:4px}
+.notice{padding:12px;border-radius:12px;background:#253329;color:#d8e9dc;font-size:13px;line-height:1.45;margin:12px 0}
+@media(max-width:390px){.action{padding:15px 12px;min-height:124px}.action strong{font-size:15px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div><h1>🐈 Myke</h1><div class="sub">Panel de cuidados</div></div>
+  <div class="row">
+    <span class="pill" id="connection">Configuración pendiente</span>
+    <button class="secondary" id="remBtn" title="Recordatorios">⚙️<span class="badge hidden" id="remBadge">0</span></button>
+  </div>
+</header>
+
+<nav class="tabbar" id="tabbar">
+  <button class="tab on" data-tab="food"><span class="ic">🥣</span>Alimentación<span class="tdot" id="dot-food"></span></button>
+  <button class="tab" data-tab="litter"><span class="ic">🧹</span>Arenero<span class="tdot" id="dot-litter"></span></button>
+  <button class="tab" data-tab="care"><span class="ic">🍯</span>Cuidados<span class="tdot" id="dot-care"></span></button>
+  <button class="tab" data-tab="history"><span class="ic">📜</span>Historial</button>
+</nav>
+
+<section class="panel" id="setup">
+  <strong>¿Quién va a registrar?</strong>
+  <p class="sub">Escribe tu nombre. Quedará guardado en este móvil y aparecerá en cada registro que hagas desde aquí.</p>
+  <label for="displayName">Tu nombre</label><input id="displayName" placeholder="Ej. Sam" maxlength="40" autocomplete="name">
+  <div style="height:12px"></div><button class="secondary" id="connectBtn">Empezar</button>
+</section>
+
+<div id="app" class="hidden">
+
+  <!-- ================= ALIMENTACIÓN ================= -->
+  <section class="tabpage" id="tab-food">
+    <div class="actions">
+      <button class="action feed" id="feedBtn" style="background:#245d42"><span class="emoji">🥣</span><strong>Dar comida</strong><small>Registrar que Myke ha comido</small></button>
+      <button class="action open" id="openBtn" style="background:#795022"><span class="emoji">🥫</span><strong>Empezar lata</strong><small>Registrar la apertura de una lata</small></button>
+    </div>
+    <div style="margin-top:12px"><button class="secondary" id="foodDetailsBtn">＋ Añadir cantidad o nota</button></div>
+    <div class="panel hidden" id="foodDetails">
+      <label for="fAmount">Cantidad (opcional)</label><input id="fAmount" type="number" inputmode="decimal" step="any" placeholder="Ej. 1">
+      <label for="fUnit">Unidad (opcional)</label><input id="fUnit" list="units" placeholder="Ej. ración">
+      <label for="fNote">Nota (opcional)</label><input id="fNote" maxlength="120" placeholder="Ej. comió poco">
+    </div>
+    <h2>Resumen de hoy</h2>
+    <div class="stats">
+      <div class="stat"><span class="ttl">Comidas</span><b id="todayFeeds">0</b><span>registradas hoy</span></div>
+      <div class="stat"><span class="ttl">Latas</span><b id="todayCans">0</b><span>abiertas hoy</span></div>
+    </div>
+    <h2>Últimos registros de comida</h2>
+    <div class="panel" id="foodList"><div class="muted">Cargando…</div></div>
+  </section>
+
+  <!-- ================= ARENERO ================= -->
+  <section class="tabpage hidden" id="tab-litter">
+    <div class="stats" id="litterStats"></div>
+    <div class="actions" style="margin-top:14px">
+      <button class="action" id="litterCleanBtn" style="background:#2d5a6b"><span class="emoji">🧹</span><strong>Retirar deposiciones</strong><small>Registrar una limpieza del arenero</small></button>
+      <button class="action" id="litterChangeBtn" style="background:#3d6b4f"><span class="emoji">🪴</span><strong>Cambiar sustrato</strong><small>Cambio completo o parcial</small></button>
+    </div>
+    <div class="panel hidden" id="litterChangeChoice">
+      <strong>¿Qué tipo de cambio has hecho?</strong>
+      <div class="actions" style="margin-top:10px">
+        <button class="secondary" id="lcFull" style="padding:14px">✅ Cambio completo</button>
+        <button class="secondary" id="lcPartial" style="padding:14px">♻️ Cambio parcial</button>
+      </div>
+    </div>
+    <label for="lNote">Observaciones (opcional)</label><input id="lNote" maxlength="120" placeholder="Ej. arenero trasero">
+    <h2>Recordatorios del arenero</h2>
+    <div class="panel" id="litterRem"><div class="muted">Sin configurar.</div></div>
+    <h2>Últimos registros del arenero</h2>
+    <div class="panel" id="litterList"><div class="muted">Cargando…</div></div>
+  </section>
+
+  <!-- ================= CUIDADOS ================= -->
+  <section class="tabpage hidden" id="tab-care">
+    <div class="grid-care" id="careGrid">
+      <button class="action" data-care="care_malt" style="background:#6b5b95"><span class="emoji">🍯</span><strong>Dar malta</strong><small>Registro rápido</small></button>
+      <button class="action" data-care="care_dental" style="background:#5a6b95"><span class="emoji">🦷</span><strong>Alga dental</strong><small>Registro rápido</small></button>
+      <button class="action" data-care="care_leonardo" style="background:#4f7a8c"><span class="emoji">🥤</span><strong>Leonardo Drink</strong><small>Registro rápido</small></button>
+      <button class="action" data-care="care_water" style="background:#3a6d8c"><span class="emoji">💧</span><strong>Agua a la comida</strong><small>Indica ml o cucharadas</small></button>
+      <button class="action" data-care="care_oil" style="background:#8c6b3a"><span class="emoji">🐟</span><strong>Aceite de salmón</strong><small>Indica la dosis</small></button>
+    </div>
+    <div style="margin-top:12px"><button class="secondary" id="careDetailsBtn">＋ Añadir cantidad o nota</button></div>
+    <div class="panel hidden" id="careDetails">
+      <label for="cAmount">Cantidad (opcional)</label><input id="cAmount" type="number" inputmode="decimal" step="any" placeholder="Ej. 5">
+      <label for="cUnit">Unidad (opcional)</label><input id="cUnit" list="units" placeholder="Ej. ml, cucharada, dosis">
+      <label for="cNote">Nota (opcional)</label><input id="cNote" maxlength="120" placeholder="Opcional">
+      <div class="muted" style="font-size:12.5px;margin-top:8px">Se aplica al siguiente botón que pulses. Para agua: ml o cucharada. Para aceite: tu dosis.</div>
+    </div>
+    <h2>Estado de los recordatorios</h2>
+    <div class="panel" id="careRem"><div class="muted">Sin configurar.</div></div>
+    <h2>Últimos registros de cuidados</h2>
+    <div class="panel" id="careList"><div class="muted">Cargando…</div></div>
+  </section>
+
+  <!-- ================= HISTORIAL ================= -->
+  <section class="tabpage hidden" id="tab-history">
+    <h2 style="margin-top:10px">Estadísticas</h2>
+    <div class="stats" id="statsGrid"></div>
+
+    <div class="filters">
+      <div class="chips" id="catChips">
+        <button class="chip on" data-cat="all">Todo</button>
+        <button class="chip" data-cat="food">🥣 Alimentación</button>
+        <button class="chip" data-cat="litter">🧹 Arenero</button>
+        <button class="chip" data-cat="care">🍯 Cuidados</button>
+      </div>
+      <div class="dates">
+        <div><label for="fFrom">Desde</label><input type="date" id="fFrom"></div>
+        <div><label for="fTo">Hasta</label><input type="date" id="fTo"></div>
+      </div>
+      <div><label for="fPerson">Persona</label><select id="fPerson"><option value="">Todas</option></select></div>
+    </div>
+
+    <div class="row" style="justify-content:space-between;margin-top:20px">
+      <h2 style="margin:0">Historial <span class="muted" id="histCount" style="font-size:13px"></span></h2>
+      <button class="secondary" id="undoBtn" disabled>↶ Deshacer último</button>
+    </div>
+    <div class="panel" id="history"><div class="muted">Cargando registros…</div></div>
+  </section>
+
+</div>
+<div class="foot">Myke · Panel NFC</div>
+</main>
+
+<div class="sheet hidden" id="remSheet">
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <h2 style="margin:0">Recordatorios</h2>
+      <button class="secondary" id="remClose">✕</button>
+    </div>
+    <p class="muted" style="font-size:13px;line-height:1.5">Se calculan con los registros reales compartidos por todos los móviles. <b>Ninguna frecuencia está predefinida</b>: actívalo y pon los días que quieras.</p>
+    <div id="remList"></div>
+    <div class="rem" style="border:0">
+      <div class="name">Registrando como <b id="whoSheet">—</b></div>
+      <button class="secondary" id="changeUser">Cambiar nombre</button>
+    </div>
+    <button class="secondary" id="notifBtn" style="width:100%;margin-top:8px">🔔 Activar avisos del navegador</button>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+<datalist id="units">
+  <option value="ml"></option><option value="cucharada"></option><option value="gota"></option>
+  <option value="dosis"></option><option value="ración"></option><option value="g"></option><option value="lata"></option>
+</datalist>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const $=id=>document.getElementById(id);
+let db=null,entries=[],settings={},lastBy={},busy=false,poll=null,curTab='food',missingTable=false;
+const DEFAULT_URL='https://yajagwdcputickxozgon.supabase.co',DEFAULT_KEY='sb_publishable_cekeGaoj16HHXZpQOmKhkQ_IMwmTXPQ';
+const cfg=()=>({url:localStorage.getItem('myke_url')||DEFAULT_URL,key:localStorage.getItem('myke_key')||DEFAULT_KEY,name:localStorage.getItem('myke_name')});
+
+const ACT={
+ feed:{icon:'🥣',label:'Dar comida',short:'Comida',cat:'food'},
+ can:{icon:'🥫',label:'Empezar lata',short:'Lata',cat:'food'},
+ litter_clean:{icon:'🧹',label:'Retirar deposiciones',short:'Limpieza',cat:'litter'},
+ litter_change:{icon:'🪴',label:'Cambiar sustrato',short:'Sustrato',cat:'litter'},
+ care_malt:{icon:'🍯',label:'Dar malta',short:'Malta',cat:'care'},
+ care_dental:{icon:'🦷',label:'Alga dental',short:'Alga dental',cat:'care'},
+ care_leonardo:{icon:'🥤',label:'Leonardo Drink',short:'Leonardo',cat:'care'},
+ care_water:{icon:'💧',label:'Agua a la comida',short:'Agua',cat:'care'},
+ care_oil:{icon:'🐟',label:'Aceite de salmón',short:'Aceite',cat:'care'}
+};
+const CAT={food:{label:'Alimentación',color:'#2d7652'},litter:{label:'Arenero',color:'#3a6d8c'},care:{label:'Cuidados',color:'#6b5b95'}};
+const ORDER=['feed','can','litter_clean','litter_change','care_malt','care_dental','care_leonardo','care_water','care_oil'];
+const TABS=['food','litter','care','history'];
+const filt={cat:'all',from:'',to:'',person:''};
+
+/* ---------- utilidades ---------- */
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(toast._t);toast._t=setTimeout(()=>$('toast').style.display='none',2800)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmt(iso){return new Intl.DateTimeFormat('es-ES',{dateStyle:'medium',timeStyle:'short'}).format(new Date(iso))}
+function fmtShort(iso){return new Intl.DateTimeFormat('es-ES',{day:'2-digit',month:'2-digit',year:'2-digit'}).format(new Date(iso))}
+function ago(iso){const d=Date.now()-new Date(iso).getTime(),m=Math.floor(d/6e4);if(m<1)return'hace un momento';if(m<60)return'hace '+m+' min';const h=Math.floor(m/60);if(h<24)return'hace '+h+' h';const dd=Math.floor(h/24);return'hace '+dd+' d'}
+function isToday(iso){const d=new Date(iso),n=new Date();return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth()&&d.getDate()===n.getDate()}
+function num(n){const v=Number(n);return Number.isInteger(v)?String(v):String(Math.round(v*100)/100)}
+function uuid(){return crypto.randomUUID?crypto.randomUUID():'r-'+Date.now()+'-'+Math.random().toString(16).slice(2)}
+function setBusy(b){document.querySelectorAll('.action').forEach(x=>x.disabled=b)}
+
+/* ---------- pestañas ---------- */
+function setTab(name){
+ if(!TABS.includes(name))name='food';
+ curTab=name;
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===name));
+ TABS.forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==name));
+ try{const u=new URL(location.href);u.searchParams.set('tab',name);history.replaceState(null,'',u)}catch(e){}
+}
+
+/* ---------- conexión ---------- */
+async function connect(){
+ const name=$('displayName').value.trim();
+ if(!name){toast('Escribe tu nombre para empezar.');return}
+ localStorage.setItem('myke_name',name);
+ await boot();
+}
+async function boot(){
+ const c=cfg();if(!c.name)return;
+ if(!window.supabase){toast('No se pudo cargar Supabase. Comprueba tu conexión.');return}
+ db=window.supabase.createClient(c.url,c.key);
+ try{
+  const {error}=await db.from('feeding_events').select('id').limit(1);
+  if(error)throw error;
+ }catch(e){$('connection').textContent='Sin conexión';toast('No se pudo conectar: '+(e.message||'revisa la configuración'));return}
+ $('setup').classList.add('hidden');$('app').classList.remove('hidden');$('whoSheet').textContent=c.name;
+ await refresh();
+ if(poll)clearInterval(poll);poll=setInterval(refresh,12000);
+}
+
+/* ---------- datos ---------- */
+async function refresh(){
+ if(!db)return;
+ const [ev,rs,lb]=await Promise.all([
+  db.from('feeding_events').select('*').order('created_at',{ascending:false}).limit(400),
+  db.from('reminder_settings').select('*'),
+  db.rpc('myke_last_by_type')
+ ]);
+ if(ev.error){$('connection').textContent='Error de sincronización';return}
+ entries=ev.data||[];
+ if(rs.error){
+  if(!missingTable){missingTable=true;toast('Falta la migración: ejecuta migration_v2.sql en Supabase › SQL Editor')}
+ }else{
+  settings=Object.fromEntries((rs.data||[]).map(r=>[r.activity_type,r]));
+  if(missingTable){missingTable=false}
+ }
+ if(!lb.error&&lb.data&&lb.data.length)lastBy=Object.fromEntries(lb.data.map(r=>[r.event_type,r.last_at]));
+ else fallbackLast();
+ $('connection').textContent='Sincronizado';
+ renderAll();maybeNotify();
+}
+function fallbackLast(){
+ lastBy={};
+ entries.forEach(x=>{if(!lastBy[x.event_type]||x.created_at>lastBy[x.event_type])lastBy[x.event_type]=x.created_at});
+}
+
+/* ---------- registrar ---------- */
+async function record(type,extra){
+ if(!db||busy)return;
+ busy=true;setBusy(true);
+ const payload=Object.assign({event_type:type,person_name:cfg().name,client_ref:uuid()},extra||{});
+ const {error}=await db.from('feeding_events').insert(payload);
+ busy=false;setBusy(false);
+ if(error){
+  if(error.code==='23505'){toast('Ese registro ya estaba guardado');}
+  else if(error.code==='23514'||error.code==='42P01'||error.code==='PGRST205'){toast('Falta la migración: ejecuta migration_v2.sql en Supabase › SQL Editor');}
+  else toast('No se pudo guardar: '+error.message);
+  return;
+ }
+ toast(ACT[type].icon+' '+ACT[type].label+' registrado ✓');
+ await refresh();
+}
+function readDetails(scope){
+ const open=$(scope==='food'?'foodDetails':'careDetails');
+ const ids=scope==='food'?['fAmount','fUnit','fNote']:['cAmount','cUnit','cNote'];
+ const extra={};
+ if(open&&!open.classList.contains('hidden')){
+  const a=parseFloat($(ids[0]).value);if(!isNaN(a))extra.amount=a;
+  const u=$(ids[1]).value.trim();if(u)extra.unit=u;
+  const n=$(ids[2]).value.trim();if(n)extra.notes=n;
+  ids.forEach(i=>$(i).value='');
+ }
+ return extra;
+}
+
+/* ---------- deshacer ---------- */
+async function undoEntry(x){
+ if(!db||busy||!x)return;
+ const a=ACT[x.event_type]||{label:x.event_type};
+ if(!confirm('¿Deshacer "'+a.label+'"'+(x.person_name?' de '+x.person_name:'')+' ('+fmt(x.created_at)+')?'))return;
+ busy=true;setBusy(true);
+ const {error}=await db.from('feeding_events').delete().eq('id',x.id);
+ busy=false;setBusy(false);
+ if(error){toast('No se pudo deshacer: '+error.message);return}
+ toast('Registro eliminado');await refresh();
+}
+
+/* ---------- recordatorios ---------- */
+function remState(t){
+ const s=settings[t];
+ if(!s||!s.enabled)return{status:'off',next:null};
+ const last=lastBy[t]?new Date(lastBy[t]):null;
+ if(!last)return{status:'pending',next:null};
+ const next=new Date(last.getTime()+(Number(s.frequency_days)||1)*864e5);
+ return next.getTime()<=Date.now()?{status:'pending',next}:{status:'ok',next};
+}
+function statusText(t,st){
+ if(st.status==='off')return'Recordatorio desactivado';
+ if(!st.next)return'Pendiente · sin registros';
+ return st.status==='pending'
+  ?'Pendiente · tocaba el '+fmtShort(st.next.toISOString())
+  :'Al día · próximo el '+fmtShort(st.next.toISOString());
+}
+function remRowHTML(t){
+ const st=remState(t),s=settings[t]||{};
+ const cls=st.status==='pending'?'pending':st.status==='ok'?'ok':'off';
+ return '<div class="rem"><span style="font-size:19px">'+ACT[t].icon+'</span>'+
+  '<div class="name">'+ACT[t].label+'<span class="st '+cls+'">'+statusText(t,st)+'</span></div>'+
+  '<input type="number" class="days" min="1" max="365" value="'+(s.frequency_days||'')+'" data-days="'+t+'" title="Cada cuántos días">'+
+  '<span class="muted" style="font-size:12px">días</span>'+
+  '<input type="checkbox" data-rem="'+t+'" '+(s.enabled?'checked':'')+' title="Activar"></div>';
+}
+let remChain=Promise.resolve();
+function saveReminder(t,enabled,days){remChain=remChain.then(()=>doSaveReminder(t,enabled,days)).catch(()=>{});return remChain}
+async function doSaveReminder(t,enabled,days){
+ days=Math.round(Number(days));
+ if(!days||days<1||days>365){toast('Pon una frecuencia válida en días (1-365).');renderReminders();return}
+ const {error}=await db.from('reminder_settings').upsert(
+  {activity_type:t,enabled:!!enabled,frequency_days:days,updated_at:new Date().toISOString()},
+  {onConflict:'activity_type'});
+ if(error){toast('No se pudo guardar: '+error.message);renderReminders();return}
+ settings[t]=Object.assign({},settings[t],{activity_type:t,enabled:!!enabled,frequency_days:days});
+ toast(enabled?ACT[t].label+': recordatorio cada '+days+' días':'Recordatorio desactivado');
+ renderAll();renderReminders();
+}
+function maybeNotify(){
+ if(typeof Notification==='undefined'||Notification.permission!=='granted')return;
+ const today=new Date().toISOString().slice(0,10);
+ ORDER.forEach(t=>{
+  if(remState(t).status!=='pending')return;
+  const key='myke_notified_'+t;
+  if(localStorage.getItem(key)===today)return;
+  try{new Notification('Myke · '+ACT[t].icon+' '+ACT[t].short,{body:'Toca registrar: '+ACT[t].label});localStorage.setItem(key,today)}catch(e){}
+ });
+}
+
+/* ---------- render ---------- */
+function entryHTML(x){
+ const a=ACT[x.event_type]||{icon:'•',label:x.event_type,cat:'food'};
+ const c=CAT[a.cat]||CAT.food;
+ const bits=[];
+ if(x.amount!=null&&x.amount!=='')bits.push(num(x.amount)+(x.unit?' '+esc(x.unit):''));
+ if(x.notes)bits.push(esc(x.notes));
+ if(x.unit&&x.amount==null)bits.push(esc(x.unit));
+ return '<div class="entry"><div class="dot" style="background:'+c.color+'26;border-color:'+c.color+'70">'+a.icon+'</div>'+
+  '<div class="grow"><strong>'+a.label+'</strong><span class="meta">'+fmt(x.created_at)+
+  ' · <b style="color:'+c.color+'">'+esc(x.person_name||'Sin nombre')+'</b>'+
+  (bits.length?'<br>'+bits.join(' · '):'')+'</span></div></div>';
+}
+function listHTML(arr,empty){
+ return arr.length?arr.map(entryHTML).join(''):'<div class="muted">'+empty+'</div>';
+}
+function renderFood(){
+ const t=entries.filter(x=>isToday(x.created_at));
+ $('todayFeeds').textContent=t.filter(x=>x.event_type==='feed').length;
+ $('todayCans').textContent=t.filter(x=>x.event_type==='can').length;
+ $('foodList').innerHTML=listHTML(entries.filter(x=>(ACT[x.event_type]||{}).cat==='food').slice(0,5),'Todavía no hay registros. ¡El primero está a un toque!');
+}
+function renderLitter(){
+ const stC=remState('litter_clean'),stS=remState('litter_change');
+ function box(title,iso,st){
+  const pend=st.status==='pending';
+  const cls=st.status==='pending'?'pending':st.status==='ok'?'ok':'off';
+  return '<div class="stat'+(pend?' pend':'')+'"><span class="ttl">'+title+'</span>'+
+   '<b style="font-size:17px">'+(iso?ago(iso):'—')+'</b>'+
+   '<span>'+(iso?fmtShort(iso):'Sin registros')+'</span>'+
+   '<span class="st '+cls+'" style="display:block;margin-top:5px">'+statusText(title==='Última limpieza'?'litter_clean':'litter_change',st)+'</span></div>';
+ }
+ $('litterStats').innerHTML=box('Última limpieza',lastBy.litter_clean,stC)+box('Último cambio de sustrato',lastBy.litter_change,stS);
+ $('litterRem').innerHTML=remRowHTML('litter_clean')+remRowHTML('litter_change');
+ $('litterList').innerHTML=listHTML(entries.filter(x=>(ACT[x.event_type]||{}).cat==='litter').slice(0,8),'Sin registros del arenero todavía.');
+}
+function renderCare(){
+ const types=ORDER.filter(t=>t.startsWith('care_'));
+ $('careRem').innerHTML=types.map(remRowHTML).join('');
+ $('careList').innerHTML=listHTML(entries.filter(x=>(ACT[x.event_type]||{}).cat==='care').slice(0,8),'Sin registros de cuidados todavía.');
+}
+function renderStats(){
+ const now=Date.now(),d7=now-7*864e5,d30=now-30*864e5;
+ const since=iso=>new Date(iso).getTime();
+ const feeds7=entries.filter(x=>x.event_type==='feed'&&since(x.created_at)>=d7).length;
+ const cans7=entries.filter(x=>x.event_type==='can'&&since(x.created_at)>=d7).length;
+ const water={};
+ entries.filter(x=>x.event_type==='care_water'&&x.amount!=null&&since(x.created_at)>=d30).forEach(x=>{
+  const u=x.unit||'unidad';water[u]=(water[u]||0)+Number(x.amount)});
+ const waterTxt=Object.keys(water).length?Object.entries(water).map(([u,v])=>num(v)+' '+esc(u)).join(' · '):'—';
+ const supl30=entries.filter(x=>['care_malt','care_dental','care_leonardo','care_oil'].includes(x.event_type)&&since(x.created_at)>=d30).length;
+ const clean30=entries.filter(x=>x.event_type==='litter_clean'&&since(x.created_at)>=d30).length;
+ const change30=entries.filter(x=>x.event_type==='litter_change'&&since(x.created_at)>=d30).length;
+ $('statsGrid').innerHTML=
+  '<div class="stat"><span class="ttl">Comidas / día (7 días)</span><b>'+num(Math.round(feeds7/7*10)/10)+'</b><span>'+feeds7+' comidas en 7 días</span></div>'+
+  '<div class="stat"><span class="ttl">Latas (7 días)</span><b>'+cans7+'</b><span>abiertas</span></div>'+
+  '<div class="stat"><span class="ttl">Agua añadida (30 días)</span><b style="font-size:16px">'+waterTxt+'</b><span>en la comida</span></div>'+
+  '<div class="stat"><span class="ttl">Suplementos (30 días)</span><b>'+supl30+'</b><span>malta · alga · leonardo · aceite</span></div>'+
+  '<div class="stat"><span class="ttl">Limpiezas arenero (30 días)</span><b>'+clean30+'</b><span>deposiciones retiradas</span></div>'+
+  '<div class="stat"><span class="ttl">Cambios sustrato (30 días)</span><b>'+change30+'</b><span>completos o parciales</span></div>';
+}
+function filtered(){
+ return entries.filter(x=>{
+  const a=ACT[x.event_type];if(!a)return false;
+  if(filt.cat!=='all'&&a.cat!==filt.cat)return false;
+  const t=new Date(x.created_at).getTime();
+  if(filt.from&&t<new Date(filt.from+'T00:00:00').getTime())return false;
+  if(filt.to&&t>new Date(filt.to+'T23:59:59.999').getTime())return false;
+  if(filt.person&&(x.person_name||'')!==filt.person)return false;
+  return true;
+ });
+}
+function renderPersonFilter(){
+ const names=[...new Set(entries.map(x=>x.person_name).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+ const sel=$('fPerson'),cur=sel.value;
+ sel.innerHTML='<option value="">Todas</option>'+names.map(n=>'<option'+(n===cur?' selected':'')+'>'+esc(n)+'</option>').join('');
+}
+function renderHistory(){
+ renderStats();
+ renderPersonFilter();
+ const list=filtered();
+ $('histCount').textContent='('+list.length+')';
+ $('undoBtn').disabled=!list.length||busy;
+ $('history').innerHTML=listHTML(list.slice(0,200),'Ningún registro con estos filtros.');
+}
+function renderDots(){
+ const p={food:0,litter:0,care:0};
+ ORDER.forEach(t=>{if(remState(t).status==='pending')p[ACT[t].cat]++});
+ $('dot-food').classList.toggle('on',p.food>0);
+ $('dot-litter').classList.toggle('on',p.litter>0);
+ $('dot-care').classList.toggle('on',p.care>0);
+ const total=p.food+p.litter+p.care;
+ $('remBadge').classList.toggle('hidden',!total);
+ $('remBadge').textContent=total;
+}
+function renderReminders(){
+ $('remList').innerHTML=ORDER.map(remRowHTML).join('');
+}
+function renderAll(){renderFood();renderLitter();renderCare();renderHistory();renderDots();renderReminders()}
+
+/* ---------- eventos ---------- */
+$('connectBtn').addEventListener('click',connect);
+$('feedBtn').addEventListener('click',()=>record('feed',readDetails('food')));
+$('openBtn').addEventListener('click',()=>record('can',readDetails('food')));
+$('foodDetailsBtn').addEventListener('click',()=>{
+ const p=$('foodDetails');p.classList.toggle('hidden');
+ $('foodDetailsBtn').textContent=p.classList.contains('hidden')?'＋ Añadir cantidad o nota':'− Ocultar detalles';
+});
+$('careDetailsBtn').addEventListener('click',()=>{
+ const p=$('careDetails');p.classList.toggle('hidden');
+ $('careDetailsBtn').textContent=p.classList.contains('hidden')?'＋ Añadir cantidad o nota':'− Ocultar detalles';
+});
+document.querySelectorAll('[data-care]').forEach(b=>b.addEventListener('click',()=>record(b.dataset.care,readDetails('care'))));
+$('litterCleanBtn').addEventListener('click',async()=>{
+ const n=$('lNote').value.trim();
+ await record('litter_clean',n?{notes:n}:{});
+ $('lNote').value='';
+});
+$('litterChangeBtn').addEventListener('click',()=>$('litterChangeChoice').classList.toggle('hidden'));
+async function doChange(kind){
+ const n=$('lNote').value.trim();
+ const extra={unit:kind};if(n)extra.notes=n;
+ await record('litter_change',extra);
+ $('lNote').value='';$('litterChangeChoice').classList.add('hidden');
+}
+$('lcFull').addEventListener('click',()=>doChange('completo'));
+$('lcPartial').addEventListener('click',()=>doChange('parcial'));
+$('tabbar').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)setTab(b.dataset.tab)});
+$('catChips').addEventListener('click',e=>{
+ const b=e.target.closest('.chip');if(!b)return;
+ filt.cat=b.dataset.cat;
+ document.querySelectorAll('#catChips .chip').forEach(c=>c.classList.toggle('on',c===b));
+ renderHistory();
+});
+$('fFrom').addEventListener('change',e=>{filt.from=e.target.value;renderHistory()});
+$('fTo').addEventListener('change',e=>{filt.to=e.target.value;renderHistory()});
+$('fPerson').addEventListener('change',e=>{filt.person=e.target.value;renderHistory()});
+$('undoBtn').addEventListener('click',()=>undoEntry(filtered()[0]));
+$('remBtn').addEventListener('click',()=>{$('remSheet').classList.remove('hidden');renderReminders()});
+$('remClose').addEventListener('click',()=>$('remSheet').classList.add('hidden'));
+$('remSheet').addEventListener('click',e=>{if(e.target===$('remSheet'))$('remSheet').classList.add('hidden')});
+document.addEventListener('change',e=>{
+ const row=e.target.closest('.rem');
+ const cb=e.target.closest('[data-rem]');
+ if(cb){const t=cb.dataset.rem;const di=row?row.querySelector('[data-days]'):null;const days=di?di.value:(settings[t]&&settings[t].frequency_days);saveReminder(t,cb.checked,days);return}
+ const inp=e.target.closest('[data-days]');
+ if(inp){const t=inp.dataset.days;const en=settings[t]?settings[t].enabled:false;saveReminder(t,en,inp.value)}
+});
+$('changeUser').addEventListener('click',()=>{
+ const n=prompt('Nombre que aparecerá en los próximos registros:',cfg().name);
+ if(n&&n.trim()){localStorage.setItem('myke_name',n.trim().slice(0,40));$('whoSheet').textContent=n.trim();toast('Nombre actualizado')}
+});
+$('notifBtn').addEventListener('click',async()=>{
+ if(typeof Notification==='undefined'){toast('Este navegador no admite notificaciones.');return}
+ const p=await Notification.requestPermission();
+ toast(p==='granted'?'Avisos del navegador activados':'Sin permiso de avisos');
+});
+
+/* ---------- inicio ---------- */
+(async()=>{
+ const c=cfg();
+ if(c.name){$('displayName').value=c.name;await boot()}
+ const p=new URLSearchParams(location.search).get('tab');
+ setTab(TABS.includes(p)?p:'food');
+})();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>

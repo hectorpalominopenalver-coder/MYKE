@@ -1,6 +1,7 @@
 {
-  "name": "Myke · Alimentación",
+  "name": "Myke · Cuidados y alimentación",
   "short_name": "Myke",
+  "description": "Panel NFC para alimentación, arenero y cuidados de Myke",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#101713",
