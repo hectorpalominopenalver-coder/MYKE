@@ -1,0 +1,9 @@
+{
+  "name": "Myke · Alimentación",
+  "short_name": "Myke",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101713",
+  "theme_color": "#17251e",
+  "lang": "es"
+}
